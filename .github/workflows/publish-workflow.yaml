@@ -17,7 +17,7 @@ jobs:
         # Java 11, as the project requires; aem-platform-buildenv defaults to Java 21
         JAVA_HOME: /usr/lib/jvm/java-11
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - env:
           MAVEN_CENTRAL_USERNAME: ${{ secrets.SHINEOPENSOURCE_MVNREPOSITORY_TOKEN_USERNAME }}
           MAVEN_CENTRAL_PASSWORD: ${{ secrets.SHINEOPENSOURCE_MVNREPOSITORY_TOKEN_PASSWORD }}
