@@ -1,9 +1,11 @@
 ---
 name: CI
 on:
-  # Branches only: release tags are already built by the publish workflow
+  # main only: PRs are built by the pull_request run, so each PR reports a
+  # single build check, and release tags are already built by the publish
+  # workflow
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -15,20 +17,17 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   build:
-    # Same-repo PRs are already built by the push run on their branch, so only
-    # run for PRs from forks. Also skip the release's "Bump up to next
-    # pre-release version" commit, which only changes version strings
+    # Skip the release's "Bump up to next pre-release version" commit, which
+    # only changes version strings
     if: >-
-      (github.event_name != 'pull_request' ||
-       github.event.pull_request.head.repo.full_name != github.repository) &&
       !startsWith(github.event.head_commit.message || '',
                   'Bump up to next pre-release version')
     # Fail a hung build instead of running to GitHub's 6 hour default
     timeout-minutes: 30
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: cliffano/command-docker-action@v2.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: cliffano/command-docker-action@194294ed087cfba252256c91601c85cb43c9db45  # v2.1.0
         with:
           command: |
             mvn --version
