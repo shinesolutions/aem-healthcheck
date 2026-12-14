@@ -1,0 +1,28 @@
+# Dependabot raises security updates only: routine version updates are
+# handled by Renovate. open-pull-requests-limit: 0 turns off version updates
+# without affecting security updates, which are grouped into one pull request
+# per ecosystem.
+version: 2
+
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 0
+    groups:
+      maven-security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 0
+    groups:
+      github-actions-security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
